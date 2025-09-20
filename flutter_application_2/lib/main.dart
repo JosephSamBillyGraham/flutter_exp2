@@ -11,44 +11,45 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Fruit Shopping',
+      title: 'Travel Destination Explorer',
       home: Scaffold(
         appBar: AppBar(
           title: const Text(
-            'Fruit Shop',
+            'Travel Destinations',
             style: TextStyle(
               fontSize: 20,
-              letterSpacing: 12,
+              letterSpacing: 2,
             ),
           ),
-          backgroundColor: const Color.fromARGB(255, 240, 189, 206),
+          backgroundColor: Colors.blueGrey[800],
+          foregroundColor: Colors.white,
         ),
         body: ListView(
           children: const [
             MyListItem(
-              fruitname: 'Apple',
-              imageurl: 'assets/images/apple.jpg',
-              price: 200.0,
+              destinationName: 'Kyoto',
+              imageurl: 'assets/images/kyoto.jpg',
+              price: 1800,
             ),
             MyListItem(
-              fruitname: 'StrawBerry',
-              imageurl: 'assets/images/strawberry.jpg',
-              price: 600.0,
+              destinationName: 'Paris',
+              imageurl: 'assets/images/peopleinparis.jpg',
+              price: 2500,
             ),
             MyListItem(
-              fruitname: 'Mango',
-              imageurl: 'assets/images/mango.jpg',
-              price: 400.0,
+              destinationName: 'New York',
+              imageurl: 'assets/images/newyork.jpg',
+              price: 3200,
             ),
             MyListItem(
-              fruitname: 'Cherry',
-              imageurl: 'assets/images/cherry.jpg',
-              price: 470.0,
+              destinationName: 'Santorini',
+              imageurl: 'assets/images/santorini.jpg',
+              price: 2100,
             ),
             MyListItem(
-              fruitname: 'Orange',
-              imageurl: 'assets/images/orange.jpg',
-              price: 350.0,
+              destinationName: 'Machu Picchu',
+              imageurl: 'assets/images/machupicchu.jpg',
+              price: 2800,
             ),
           ],
         ),
@@ -58,22 +59,22 @@ class MyApp extends StatelessWidget {
 }
 
 class MyListItem extends StatelessWidget {
-  final String fruitname;
+  final String destinationName;
   final String imageurl;
   final double price;
 
   const MyListItem({
     super.key,
-    required this.fruitname,
+    required this.destinationName,
     required this.imageurl,
     required this.price,
   });
 
   @override
   Widget build(BuildContext context) {
-    // ✅ Moved NumberFormat here to avoid static final errors
-    final inrFormat =
-        NumberFormat.currency(locale: 'en_IN', symbol: '₹', decimalDigits: 2);
+    // Using a more international currency format for travel
+    final priceFormat =
+        NumberFormat.currency(locale: 'en_US', symbol: '\$', decimalDigits: 0);
 
     return Card(
       shape: RoundedRectangleBorder(
@@ -101,7 +102,7 @@ class MyListItem extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                fruitname,
+                destinationName,
                 style: const TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w600,
@@ -109,7 +110,7 @@ class MyListItem extends StatelessWidget {
               ),
               const SizedBox(height: 20),
               Text(
-                inrFormat.format(price), // ✅ Works perfectly now
+                'Price: ${priceFormat.format(price)}',
                 style: const TextStyle(fontSize: 18),
               ),
               const SizedBox(height: 20),
@@ -117,16 +118,16 @@ class MyListItem extends StatelessWidget {
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('You bought $fruitname!'),
+                      content: Text('Booking a trip to $destinationName!'),
                       duration: const Duration(seconds: 2),
                     ),
                   );
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.deepPurple,
+                  backgroundColor: Colors.teal[600],
                   foregroundColor: Colors.white,
                 ),
-                child: const Text('Buy Now'),
+                child: const Text('Book Now'),
               ),
             ],
           ),
